@@ -1,0 +1,8 @@
+work/
+*-backups/
+*.kicad_prl
+__pycache__/
+fp-info-cache
+*.lck
+logs/
+outputs/*.net

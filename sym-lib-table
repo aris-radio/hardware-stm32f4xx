@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "aris")(type "KiCad")(uri "${KIPRJMOD}/aris.kicad_sym")(options "")(descr "ARIS parts"))
+)

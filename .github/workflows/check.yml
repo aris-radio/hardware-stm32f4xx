@@ -1,0 +1,14 @@
+name: check
+on: [push, pull_request]
+jobs:
+  kicad:
+    runs-on: ubuntu-latest
+    container: { image: kicad/kicad:8.0.9, options: --user root }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schematic (ERC)
+        run: kicad-cli sch erc --severity-error --exit-code-violations -o erc.rpt arisr-module.kicad_sch || { cat erc.rpt; exit 1; }
+      - name: Board (DRC, and that it matches the schematic)
+        run: kicad-cli pcb drc --severity-error --schematic-parity --exit-code-violations -o drc.rpt arisr-module.kicad_pcb || { cat drc.rpt; exit 1; }
+      - name: RF calculations
+        run: python3 tools/rf_match.py
