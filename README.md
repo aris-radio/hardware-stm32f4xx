@@ -60,11 +60,13 @@ For 433 MHz the radio would need its other pins (RFO_LF, RFI_LF): this revision 
 
 **Never transmit without an antenna**: it can destroy the power amplifier.
 
+> Looking for a board to use? See the family in [`hardware`](https://github.com/aris-radio/hardware). This one is for whoever wants the radio chip on their own board.
+
 ## Bring-up
 
 1. Without the radio section powered (FB1 not fitted): 3.3 V present, the chip answers over SWD.
-2. `./FLASH.sh swd` in `firmware-stm32f4xx`; `arisr info` answers over USB and says `no radio`.
-3. Fit FB1: `arisr info` says `radios 1`.
-4. 50 ohm load or analyser on U.FL, `arisr config --power 2` and measure before raising the power.
+2. `./FLASH.sh swd` in `firmware-stm32f4xx`; `arisr info` answers over USB and says `unprovisioned`. It does not look for the radio until it is configured.
+3. Fit FB1, connect the 50 ohm load or an antenna to U.FL, and configure it: `arisr config --net-a TEST --region EU868 --power 2`, with your region. `arisr info` says `radios 1`.
+4. Measure on U.FL before raising the power.
 
 Licence: [CERN-OHL-S-2.0](LICENSE).
