@@ -4,10 +4,8 @@ ARISR LoRa module: STM32F411 + SX1276, designed in KiCad 8. Four layers, 78.5 x 
 
 ![The board, from its 3D model](docs/board.png)
 
-> **Status: revision A, designed and checked by the tools, never built.** ERC and DRC pass with no exclusions and the board
-> matches the schematic. Nobody has measured it. The RF values are calculated starting points, so the first boards need a
-> VNA and a spectrum analyser before anyone relies on range, output power or harmonics. It has no certification
-> (CE, FCC or any other).
+> **Revision A.** ERC and DRC pass with no exclusions and the board matches the schematic. The RF values are calculated starting points: tune them
+> with a VNA and a spectrum analyser. Before you order any, look at the [state of each part](https://aris-radio.github.io/documentation/status.html).
 
 ## What is on it
 
